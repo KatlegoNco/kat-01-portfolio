@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Katlego Ncongwane | Developer Portfolio</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/js/all.min.js"></script>
+  <link rel="stylesheet" href="Style.css">
+  <style>
+    /* CSS Reset */
+:root {
+  --primary: #206d2a;
+  --dark: #000000;
+  --light: #959595;
+  --gray: #6c757d;
+  --success: #b92323;
+  --secondary: #0015ff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  line-height: 1.6;
+  color: var(--dark);
+  background-color: #ffffff;
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: var(--primary);
+  transition: all 0.3s ease;
+}
+
+a:hover {
+  color: #000000;
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Header */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  transition: all 0.3s ease;
+}
+
+.header.scrolled {
+  padding: 10px 0;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+}
+
+.nav-links li {
+  margin-left: 30px;
+}
+
+.nav-links a {
+  color: var(--dark);
+  font-weight: 500;
+  position: relative;
+}
+
+.nav-links a:after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--primary);
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover:after {
+  width: 100%;
+}
+
+.menu-toggle {
+  display: none;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* Hero Section */
+.hero {
+  height: 100vh;
+  background: linear-gradient(135deg, #f5f7fa 0%, #e2e6ee 100%);
+  display: flex;
+  align-items: center;
+  padding-top: 80px;
+}
+
+.hero-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.hero-text {
+  flex: 1;
+  padding-right: 50px;
+}
+
+.hero-img {
+  flex: 1;
+  text-align: center;
+}
+
+.hero-img img {
+  max-width: 100%;
+  border-radius: 20px;
+  box-shadow: 0 15px 30px rgba(255, 4, 4, 0.15);
+}
+
+.hero h1 {
+  font-size: 3.5rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: var(--dark);
+}
+
+.hero h2 {
+  font-size: 1.5rem;
+  font-weight: 500;
+  margin-bottom: 30px;
+  color: var(--gray);
+}
+
+.highlight {
+  color: var(--primary);
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 30px;
+  border-radius: 50px;
+  font-weight: 500;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  
+}
+
+.btn-primary {
+  background-color: var(--dark);
+  color: rgb(255, 255, 255);
+  border: 2px solid var(--primary);
+}
+
+.btn-primary:hover {
+  background-color: transparent;
+  color: var(--primary);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--dark);
+  border: 2px solid var(--dark);
+}
+
+.btn-outline:hover {
+  background-color: var(--dark);
+  color: white;
+}
+
+/* About Section */
+.section {
+  padding: 100px 0;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.section-title h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  position: relative;
+  display: inline-block;
+}
+
+.section-title h2:after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70px;
+  height: 3px;
+  background-color: var(--primary);
+}
+
+.about-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.about-img {
+  flex: 1;
+  padding-right: 50px;
+}
+
+.about-img img {
+  max-width: 100%;
+  border-radius: 20px;
+  box-shadow: 0 15px 30px rgba(1, 101, 8, 0.593);
+}
+
+.about-text {
+  flex: 1;
+}
+
+.about-text h3 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+.about-text p {
+  margin-bottom: 20px;
+  color: var(--gray);
+}
+
+.about-info {
+  margin-top: 30px;
+}
+
+.info-item {
+  display: flex;
+  margin-bottom: 15px;
+}
+
+.info-title {
+  min-width: 120px;
+  font-weight: 600;
+}
+
+/* Resume Section */
+.timeline {
+  position: relative;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.timeline:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: 100%;
+  background-color: #e0e0e0;
+  transform: translateX(-50%);
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 60px;
+}
+
+.timeline-item:last-child {
+  margin-bottom: 0;
+}
+
+.timeline-content {
+  position: relative;
+  width: calc(50% - 40px);
+  padding: 30px;
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.timeline-item:nth-child(odd) .timeline-content {
+  margin-left: auto;
+}
+
+.timeline-content:before {
+  content: '';
+  position: absolute;
+  top: 30px;
+  width: 20px;
+  height: 2px;
+  background-color: #dd2f2f;
+}
+
+.timeline-item:nth-child(odd) .timeline-content:before {
+  left: -20px;
+}
+
+.timeline-item:nth-child(even) .timeline-content:before {
+  right: -20px;
+}
+
+.timeline-date {
+  display: inline-block;
+  padding: 5px 15px;
+  background-color: var(--primary);
+  color: white;
+  border-radius: 20px;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.timeline-title {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.timeline-subtitle {
+  color: rebeccapurple;
+  font-size: 16px;
+  margin-bottom: 15px;
+}
+
+.timeline-dot {
+  position: absolute;
+  top: 30px;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  background-color: var(--primary);
+  border-radius: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+}
+
+/* Services Section */
+.services-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.service-card {
+  background-color: white;
+  border-radius: 15px;
+  padding: 40px 30px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 40px rgba(108, 99, 255, 0.2);
+}
+
+.service-icon {
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(255, 253, 136);
+  color: var(--primary);
+  font-size: 36px;
+  border-radius: 50%;
+  margin: 0 auto 25px;
+}
+
+.service-title {
+  font-size: 22px;
+  margin-bottom: 15px;
+}
+
+/* Skills Section */
+.skills-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.skill-item {
+  margin-bottom: 30px;
+}
+
+.skill-info {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.skill-name {
+  font-weight: 500;
+}
+
+.skill-percent {
+  color: red;
+}
+
+.skill-progress {
+  width: 100%;
+  height: 8px;
+  background-color: #e0e0e0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.skill-progress-bar {
+  height: 100%;
+  background-color: var(--primary);
+  border-radius: 10px;
+}
+
+/* Projects Section */
+.projects-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.project-card {
+  border-radius: 15px;
+  overflow: hidden;
+  position: relative;
+  height: 300px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.project-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: all 0.5s ease;
+}
+
+.project-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 30px;
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+
+.project-card:hover .project-overlay {
+  opacity: 1;
+}
+
+.project-card:hover .project-img {
+  transform: scale(1.1);
+}
+
+.project-title {
+  color: white;
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.project-category {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+}
+
+/* Contact Section */
+.contact-info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+  margin-bottom: 60px;
+}
+
+.contact-item {
+  background-color: white;
+  border-radius: 15px;
+  padding: 30px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.contact-icon {
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(108, 99, 255, 0.1);
+  color: var(--primary);
+  font-size: 24px;
+  border-radius: 50%;
+  margin: 0 auto 20px;
+}
+
+.contact-title {
+  font-size: 18px;
+  margin-bottom: 15px;
+}
+
+.contact-content {
+  color: var(--gray);
+}
+
+.contact-form {
+  background-color: white;
+  border-radius: 15px;
+  padding: 40px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.contact-form .form-group {
+  margin-bottom: 25px;
+}
+
+.contact-form .form-control {
+  width: 100%;
+  padding: 12px 20px;
+  border: 1px solid #e0e0e0;
+  border-radius: 5px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+
+.contact-form .form-control:focus {
+  border-color: var(--primary);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.1);
+}
+
+.contact-form textarea.form-control {
+  resize: vertical;
+  min-height: 150px;
+}
+
+.footer {
+  background-color: #333;
+  color: white;
+  padding: 3rem 0;
+  text-align: center;
+}
+
+.footer .container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-content {
+  padding: 2rem;
+}
+
+.footer-logo {
+  font-size: 1.8rem;
+  font-weight: bold;
+}
+
+.footer-logo.highlight {
+  color: #10b981;
+}
+
+.social-links {
+  margin-bottom: 1rem;
+}
+
+.social-links a {
+  color: white;
+  font-size: 1.5rem;
+  margin: 0 1rem;
+}
+
+.social-links a:hover {
+  color: #10b981;
+}
+
+p {
+  margin: 0.5rem 0;
+}
+
+a {
+  color: #10b981;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+
+/* Responsive */
+@media screen and (max-width: 991px) {
+  .hero h1 {
+    font-size: 2.5rem;
+  }
+  
+  .timeline-content {
+    width: calc(50% - 20px);
+    padding: 20px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+  
+  .nav-links {
+    position: fixed;
+    top: 80px;
+    left: -100%;
+    width: 100%;
+    height: calc(100vh - 80px);
+    background-color: white;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.5s ease;
+  }
+  
+  .nav-links.active {
+    left: 0;
+  }
+  
+  .nav-links li {
+    margin: 15px 0;
+  }
+  
+  .hero-content, .about-content {
+    flex-direction: column;
+  }
+  
+  .hero-text, .about-text {
+    padding-right: 0;
+    margin-bottom: 50px;
+  }
+  
+  .hero-img, .about-img {
+    order: -1;
+    margin-bottom: 30px;
+  }
+  
+  .timeline:before {
+    left: 20px;
+  }
+  
+  .timeline-content {
+    width: calc(100% - 50px);
+    margin-left: 50px !important;
+  }
+  
+  .timeline-dot {
+    left: 20px;
+  }
+  
+  .timeline-item:nth-child(odd) .timeline-content:before,
+  .timeline-item:nth-child(even) .timeline-content:before {
+    left: -20px;
+    right: auto;
+  }
+}
+
+@media screen and (max-width: 576px) {
+  .cta-buttons {
+    flex-direction: column;
+  }
+  
+  .btn {
+    width: 100%;
+    margin-bottom: 15px;
+  }
+}
+
+  </style>
+</head>
+
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <nav class="navbar">
+        <a href="#home" class="logo highlight">Katlego Ncongwane</a>
+        <div class="menu-toggle">
+          <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#resume">Resume</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="graphics.html">Graphics</a></LI>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero" style="background-color: gray;">
+    <div class="overlay"></div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-text">
+          <h1>Hi, I'm <span class="highlight">Katlego Ncongwane</span></h1>
+          <h2>Web Developer based in South Africa</h2>
+          <p>I design and develop services for customers of all sizes, specializing in creating stylish, modern websites, web services and online stores.</p>
+          <div class="cta-buttons">
+            <a href="https://www.linkedin.com/in/katlego-ncongwane-937a78279/" class="btn btn-primary">Hire Me</a>
+            <a href="https://github.com/KatlegoNco?tab=repositories" class="btn btn-outline">My Work</a>
+          </div>
+        </div>
+        <div class="hero-img">
+          <img src="images/me1.jpg" alt="Katlego Ncongwane">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="section-title">
+        <h2>About Me</h2>
+      </div>
+      <div class="about-content">
+        <div class="about-img">
+          <img src="images/MYself.jpg" alt="About me">
+        </div>
+        <div class="about-text">
+          <h3>Web Designer & Developer</h3>
+          <p>My name is Katlego Ncongwane, and I am a passionate and versatile professional specializing in web design, development, and creative solutions. With a strong foundation in crafting user-friendly websites and visually compelling designs, I have dedicated myself to helping individuals and businesses bring their visions to life online.</p>
+          <p>Whether developing custom solutions, designing responsive layouts, or integrating business strategies, my goal is to deliver excellence in every project I undertake. Beyond my technical skills, I thrive on collaboration and creativity, combining innovation with strategic thinking to achieve impactful results.</p>
+          <div class="about-info">
+            <div class="info-item">
+              <span class="info-title">Name:</span>
+              <span>Katlego Ncongwane</span>
+            </div>
+            <div class="info-item">
+              <span class="info-title">Date of Birth:</span>
+              <span>January 10, 2003</span>
+            </div>
+            <div class="info-item">
+              <span class="info-title">Address:</span>
+              <span>Pretoria GP - South Africa</span>
+            </div>
+            <div class="info-item">
+              <span class="info-title">Email:</span>
+              <span>Erencencongwane@gmail.com</span>
+            </div>
+            <div class="info-item">
+              <span class="info-title">Phone:</span>
+              <span>0677153989</span>
+            </div>
+          </div>
+          <div class="cta-buttons">
+            <a href="CTU-CV-Template(New).pdf" class="btn btn-primary">Download CV</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Resume Section -->
+  <section id="resume" class="section" style="background-color: #f8f9fa;">
+    <div class="container">
+      <div class="section-title">
+        <h2>Resume</h2>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-date">2023</span>
+            <h3 class="timeline-title">Programming Foundation</h3>
+            <h4 class="timeline-subtitle">CTU Training Solutions</h4>
+            <p>The Programming Foundation course equipped me with essential skills and knowledge in software development, covering fundamental programming concepts such as variables, data types, control structures, and functions.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-date">2023</span>
+            <h3 class="timeline-title">Python Development</h3>
+            <h4 class="timeline-subtitle">CTU Training Solutions</h4>
+            <p>This comprehensive program introduced me to Python programming, covering core concepts including syntax, data structures, functions, and object-oriented programming, plus libraries and frameworks for data analysis and web development.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-date">2023</span>
+            <h3 class="timeline-title">Computer Architecture</h3>
+            <h4 class="timeline-subtitle">CTU Training Solutions</h4>
+            <p>This course provided an in-depth understanding of the fundamental principles of modern computing systems, exploring topics such as processor design, memory hierarchy, input/output systems, and instruction sets.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-date">2023-2024</span>
+            <h3 class="timeline-title">Database Design</h3>
+            <h4 class="timeline-subtitle">CTU Training Solutions</h4>
+            <p>I learned principles and practices of structuring and organizing data for efficient storage, retrieval, and management, covering key topics such as entity-relationship modeling, normalization, SQL query design, and database optimization.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-date">2023-2024</span>
+            <h3 class="timeline-title">Web Design</h3>
+            <h4 class="timeline-subtitle">CTU Training Solutions</h4>
+            <p>This course equipped me with skills to create visually appealing and user-friendly websites, covering essential topics such as layout design, typography, color theory, and responsive design using HTML, CSS, and modern frameworks.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-date">2024</span>
+            <h3 class="timeline-title">C# & Java Development</h3>
+            <h4 class="timeline-subtitle">CTU Training Solutions</h4>
+            <p>I gained extensive knowledge in both C# development using the .NET framework and Java programming, learning object-oriented programming, data structures, GUI development, and platform-independent application development.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-date">2024</span>
+            <h3 class="timeline-title">Software Development</h3>
+            <h4 class="timeline-subtitle">CTU Training Solutions</h4>
+            <p>This course provided a comprehensive understanding of software development methodologies, including Agile and Waterfall, covering the entire software development lifecycle from requirements gathering to testing and deployment.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-date">2024</span>
+            <h3 class="timeline-title">Graphic Design</h3>
+            <h4 class="timeline-subtitle">CTU Training Solutions</h4>
+            <p>This course provided a comprehensive understanding of graphic design principles, including typography, color theory, layout design, and branding, using industry-standard software to create visually compelling designs.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="section">
+    <div class="container">
+      <div class="section-title">
+        <h2>Services</h2>
+      </div>
+      <div class="services-container">
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fas fa-desktop"></i>
+          </div>
+          <h3 class="service-title">Web Design</h3>
+          <p>Creating beautiful, responsive websites with modern UI/UX principles that deliver exceptional user experiences across all devices.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fas fa-code"></i>
+          </div>
+          <h3 class="service-title">Software Development</h3>
+          <p>Building custom software solutions with clean, efficient code that solves complex business problems and enhances operations.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fas fa-database"></i>
+          </div>
+          <h3 class="service-title">Database Management</h3>
+          <p>Designing and optimizing database systems for efficient data storage, retrieval, and management to support your applications.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fas fa-mobile-alt"></i>
+          </div>
+          <h3 class="service-title">Graphic Design</h3>
+          <p>Creating visually stunning graphics and branding materials that effectively communicate your message and enhance your brand identity.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fas fa-paint-brush"></i>
+          </div>
+          <h3 class="service-title">UI/UX Design</h3>
+          <p>Designing intuitive and engaging user interfaces that provide a seamless user experience across all platforms.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fas fa-bullhorn"></i>
+          </div>
+          <h3 class="service-title">SEO Optimization</h3>
+          <p>Implementing effective SEO strategies to improve your website's visibility and ranking on search engines, driving organic traffic.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="section" style="background-color: #ffffff;">
+    <div class="container">
+      <div class="section-title">
+        <h2>My Skills</h2>
+      </div>
+      <div class="skills-container">
+        <div class="skill-column">
+          <div class="skill-item">
+            <div class="skill-info">
+              <span class="skill-name">C# Development</span>
+              <span class="skill-percent">90%</span>
+            </div>
+            <div class="skill-progress">
+              <div class="skill-progress-bar" style="width: 90%;"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-info">
+              <span class="skill-name">Java Programming</span>
+              <span class="skill-percent">85%</span>   
+            </div>
+            <div class="skill-progress">
+              <div class="skill-progress-bar" style="inline-size: 85%;"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-info">
+              <span class="skill-name">Python Development</span>
+              <span class="skill-percent">80%</span>
+            </div>
+            <div class="skill-progress">
+              <div class="skill-progress-bar" style="width: 80%;"></div>
+            </div>
+          </div>          
+        </div>
+        <div class="skill-column">
+          <div class="skill-item">
+            <div class="skill-info">
+              <span class="skill-name">Web Design</span>
+              <span class="skill-percent">95%</span>
+            </div>
+            <div class="skill-progress">
+              <div class="skill-progress-bar" style="width: 95%;"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-info">
+              <span class="skill-name">HTML & CSS</span>
+              <span class="skill-percent">90%</span>
+            </div>
+            <div class="skill-progress">
+              <div class="skill-progress-bar" style="width: 90%;"></div>
+            </div>
+          </div>
+            <div class="skill-item">
+                <div class="skill-info">
+                <span class="skill-name">JavaScript</span>
+                <span class="skill-percent">85%</span>
+            </div>
+                <div class="skill-progress">
+                <div class="skill-progress-bar" style="width: 85%;"></div>
+            </div>
+          </div>
+        </div>
+        <div class="skill-column">
+          <div class="skill-item">
+            <div class="skill-info">
+              <span class="skill-name">Database Management</span>
+              <span class="skill-percent">80%</span>
+            </div>
+            <div class="skill-progress">
+              <div class="skill-progress-bar" style="width: 80%;"></div>
+            </div>
+          </div>
+            <div class="skill-item">
+                <div class="skill-info">
+                <span class="skill-name ">PHP Development</span>
+                <span class="skill-percent">75%</span>
+            </div>
+                <div class="skill-progress">
+                <div class="skill-progress-bar" style="width: 75%;"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="section">
+    <div class="container">
+      <div class="section-title">
+        <h2>My Projects</h2>
+      </div>
+      <div class="projects-container">
+        <div class="project-card">
+          <img src="images/d&n.png" alt="Blog" class="project-img">
+          <div class="project-overlay">
+            <h3 class="project-title">Blog</h3>
+            <p class="project-category">Web Development</p>
+          </div>
+        </div>
+        <div class="project-card">
+          <img src="images/food.png" alt="food" class="project-img">
+          <div class="project-overlay">
+            <h3 class="project-title">Food</h3>
+            <p class="project-category">Mobile App</p>
+          </div>
+        </div>
+        <div class="project-card">
+          <img src="images/shoeshop.png" alt="Project 3" class="project-img">
+          <div class="project-overlay">
+            <h3 class="project-title">Project Title 3</h3>
+            <p class="project-category">E-commerce</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="section" style="background-color: #f8f9fa;">
+    <div class="container">
+      <div class="section-title">
+        <h2>Contact Me</h2>
+      </div>
+      <div class="contact-info">
+        <div class="contact-item">
+          <i class="fas fa-map-marker-alt contact-icon"></i>
+          <h3 class="contact-title">Address</h3>
+          <p>Pretoria GP - South Africa</p>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-phone-alt contact-icon"></i>
+          <h3 class="contact-title">Phone</h3>
+          <p>0677153989</p>
+        </div>
+        <div class="contact-item  d-flex flex-column align-items-center ys-center">
+          <i class="fas fa-envelope contact-icon"></i>
+          <h3 class="contact-title">Email</h3>
+          <p>erencencongwane10
+            @gmail.com</p>
+        </div>
+        </div>
+        <div class="contact-form">
+          <form action="whatsapp.php" method="post">
+            <div class="form-group">
+              <input type="text" class="form-control" placeholder="Your Name" required>
+            </div>
+            <div class="form-group">
+              <input type="phone" class="form-control" placeholder="Your Phone Number" required>
+            </div>
+            <div class="form-group">
+              <input type="text" class="form-control" placeholder="Subject" required>
+            </div>
+            <div>
+                <textarea class="form-control" placeholder="Your Message" required></textarea>
+            </div>
+            <div class="form-group">
+              <button type="submit" class="btn btn-primary">Send Message</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Section -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="social-links">
+          <a href="https://www.facebook.com/katlego.ncongwane" target="_blank">
+            <i class="fab fa-facebook-f"></i>
+          </a>
+          <a href="https://twitter.com/KatlegoNcongwane" target="_blank">
+            <i class="fab fa-twitter"></i>
+          </a>
+          <a href="https://www.linkedin.com/in/katlego-ncongwane-4a4b8b1b3/" target="_blank">
+            <i class="fab fa-linkedin-in"></i>
+          </a>
+          <a href="https://www.upwork.com/freelancers/~0144b79ac471428957?viewMode=1" target="_blank">
+            <i class="fab fa-codepen"></i>
+          </a>
+          <a href="https://www.instagram.com/katlego_ncongwane/" target="_blank">
+            <i class="fab fa-instagram"></i>
+          </a>
+          <a href="https://wa.me/2777153989" target="_blank">
+            <i class="fab fa-whatsapp"></i>
+          </a>
+        </div>
+        <div class="footer-logo highlight">
+          Katlego Ncongwane
+        </div>
+        <p>Web Developer | Graphic Designer | Software Engineer</p>
+        <p class="fa-email">
+          Contact: <a href="mailto:erencencongwane10@gmail.com">erencencongwane10@gmail.com</a>
+        </p>
+        <p class="fa-phone">
+          Phone: <a href="tel:+27677153989">0677153989</a>
+        </p>
+        <p class="fa-address">
+          Address: Pretoria GP - South Africa
+        </p>
+        <p>Follow me on social media for updates and projects!</p>
+        <p>&copy; 2023 Katlego Ncongwane. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const form = document.querySelector(".contact-form form");
+    
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+    
+        const name = form.querySelector('input[placeholder="Your Name"]').value.trim();
+        const phone = form.querySelector('input[placeholder="Your Phone Number"]').value.trim();
+        const subject = form.querySelector('input[placeholder="Subject"]').value.trim();
+        const message = form.querySelector('textarea[placeholder="Your Message"]').value.trim();
+    
+        if (!name || !phone || !subject || !message) {
+          alert("Please fill in all the fields.");
+          return;
+        }
+    
+        const phoneNumber = "27677153989"; // example: "27712345678" (country code + number, no plus sign)
+        const encodedPhoneNumber = encodeURIComponent(phoneNumber);
+    
+        const text = `Hello, my name is ${name}%0APhone: ${phone}%0ASubject: ${subject}%0AMessage: ${message}`;
+        const whatsappURL = `https://wa.me/${phoneNumber}?text=${text}`;
+    
+        window.open(whatsappURL, "_blank");
+        form.reset(); // Reset the form after sending
+    
+        alert("Message sent successfully!");
+
+        //instagram
+        const instagramURL = "https://www.instagram.com/katlego_ncongwane/"; // Replace with your Instagram URL
+
+      });
+    });
+    </script>
+    
+  <script src="script.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/js/all.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</body>
+</html>

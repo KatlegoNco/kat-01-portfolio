@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Graphics Portfolio</title>
+
+  <!-- Fonts and Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+  <!-- Styles -->
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.6;
+      background-color: #f9f9f9;
+      color: #333;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* Header */
+    .header {
+      background-color: #333;
+      color: #fff;
+      padding: 20px 0;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .navbar ul {
+      list-style: none;
+      display: flex;
+    }
+
+    .navbar li {
+      margin-left: 20px;
+    }
+
+    .navbar a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 16px;
+      transition: color 0.2s ease;
+    }
+
+    .navbar a:hover {
+      color: #ccc;
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    /* Hero Section */
+    .hero-image {
+      position: relative;
+      height: 90vh;
+      overflow: hidden;
+    }
+
+    .hero-slides {
+      position: absolute;
+      inline-size: 100%;
+      block-size: 100%;
+      background-size: cover;
+      background-position: center;
+      animation: slideAnimation 50s infinite;
+    }
+
+    @keyframes slideAnimation {
+      0% { background-image: url('images/NU_Hero/NARUTO.jpeg'); }
+      14% { background-image: url('images/NU_Hero/pain.jpeg'); }
+      28% { background-image: url('images/NU_Hero/SAUSKE.jpeg'); }
+      42% { background-image: url('images/NU_Hero/sensei.jpeg'); }
+      57% { background-image: url('images/NU_Hero/obito.jpeg'); }
+      71% { background-image: url('images/NU_Hero/iTACHI.jpeg'); }
+      85% { background-image: url('images/NU_Hero/GARA.jpeg'); }
+      100% { background-image: url('images/NU_Hero/akituchi.jpeg'); }
+
+
+    }
+
+    .hero {
+      position: relative;
+      z-index: 1;
+      background-color: rgba(0, 0, 0, 0.5);
+      padding: 40px;
+      border-radius: 10px;
+      text-align: center;
+      color: #fff;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      position: absolute;
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 20px;
+    }
+
+    /* Projects Section */
+    .hero-section {
+      margin: 40px 0;
+    }
+
+    .hero-section h2 {
+      text-align: center;
+      font-size: 32px;
+      margin-bottom: 30px;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .project-card {
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .project-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .project-card h3 {
+      margin: 15px;
+      font-size: 20px;
+    }
+
+    .project-card p {
+      margin: 0 15px 20px;
+      font-size: 14px;
+      color: #666;
+    }
+
+    /* Footer */
+    .footer {
+      background-color: #333;
+      color: #fff;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .social-links a {
+      color: #fff;
+      font-size: 20px;
+      transition: color 0.2s ease;
+    }
+
+    .social-links a:hover {
+      color: #ccc;
+    }
+
+    .footer-logo {
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .footer p {
+      font-size: 14px;
+      margin: 5px 0;
+    }
+
+    @media (max-width: 768px) {
+      .navbar ul {
+        flex-direction: column;
+        width: 100%;
+        display: none;
+      }
+
+      .navbar ul.show {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="container">
+      <div class="navbar">
+        <div class="logo">Katlego Ncongwane</div>
+        <ul id="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="graphics.html">Graphics</a></li>
+        </ul>
+        <div class="menu-toggle" id="mobile-menu">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero-image">
+    <div class="hero-slides"></div>
+    <div class="hero">
+      <h1>Welcome to My Graphics Portfolio</h1>
+      <p>Explore my latest graphic designs.</p>
+    </div>
+  </section>
+
+  <section class="hero-section">
+    <div class="container">
+      <h2>Graphics Projects</h2>
+      <div class="project-grid">
+        <div class="project-card">
+          <img src="images/Gaming Avatar Logo/1.png" alt="Project 1">
+          <h3>Gaming Logo 1</h3>
+          <p>Custom gaming avatar for a Twitch streamer.</p>
+        </div>
+        <div class="project-card">
+          <img src="images/Gaming Avatar Logo/2.png" alt="Project 2">
+          <h3>Gaming Logo 2</h3>
+          <p>Futuristic esports logo design project.</p>
+        </div>
+        <div class="project-card">
+          <img src="images/Gaming Avatar Logo/4.png" alt="Project 3">
+          <h3>Gaming Logo 3</h3>
+          <p>Bold typography and character-focused avatar.</p>
+        </div>
+        <div class="project-card">
+          <img src="images/Gaming Avatar Logo/4.2.png" alt="Project 4">
+          <h3>Gaming Logo 4</h3>
+          <p>Animated gaming badge logo for a Discord community.</p>
+        </div>
+      </div>
+      <div class="project-grid">
+        <div class="project-card">
+          <img src="images/Logos/C1.png" alt="Software Development Logo">
+          <h3>Software Development Company</h3>
+          <p>Modern and clean logo for a leading software development firm.</p>
+        </div>
+        <div class="project-card">
+          <img src="images/Logos/C2.png" alt="Esports Team Logo">
+          <h3>Esports Team Identity</h3>
+          <p>Dynamic and bold branding for a professional esports organization.</p>
+        </div>
+        <div class="project-card">
+          <img src="images/Logos/C3.png" alt="Creative Agency Logo">
+          <h3>Creative Agency Branding</h3>
+          <p>Elegant and innovative logo crafted for a creative design agency.</p>
+        </div>
+        <div class="project-card">
+          <img src="images/Logos/C5.png" alt="Gaming Clan Emblem">
+          <h3>Gaming Clan Emblem</h3>
+          <p>Fierce and powerful logo representing a competitive gaming clan.</p>
+        </div>
+      </div>
+      
+      <div class="project-grid">
+        <div class="project-card">
+          <img src="images/Logos/G1.png" alt="Streamer Logo 1">
+          <h3>Streamer Logo Design 1</h3>
+          <p>Custom vibrant logo created for a popular gaming streamer.</p>
+        </div>
+        <div class="project-card">
+          <img src="images/Logos/G2.png" alt="Streamer Logo 2">
+          <h3>Streamer Logo Design 2</h3>
+          <p>Edgy and futuristic branding concept for a gaming influencer.</p>
+        </div>
+        <div class="project-card">
+          <img src="images/Logos/G3.png" alt="Gaming Community Logo">
+          <h3>Gaming Community Logo</h3>
+          <p>Bold and engaging design built for an online gaming community.</p>
+        </div>
+        <div class="project-card">
+          <img src="images/Logos/G4.png" alt="Discord Server Logo">
+          <h3>Discord Server Branding</h3>
+          <p>Eye-catching logo tailored for a Discord gaming server.</p>
+        </div>
+      </div>
+      
+      <div class="project-grid">
+        <div class="project-card">
+          <img src="images/Logos/DC5.png" alt="Drip Customz Logo 1">
+          <h3>Drip Customz — Streetwear Logo</h3>
+          <p>Urban and edgy logo created for Drip Customz apparel branding.</p>
+        </div>
+        <div class="project-card">
+          <img src="images/Logos/DC2.png" alt="Drip Customz Logo 2">
+          <h3>Drip Customz — Bold Edition</h3>
+          <p>Striking and bold design reflecting a vibrant fashion culture.</p>
+        </div>
+        <div class="project-card">
+          <img src="images/Logos/DC8.png" alt="Drip Customz Logo 3">
+          <h3>Drip Customz — Signature Style</h3>
+          <p>Signature drip-themed logo for high-impact brand recognition.</p>
+        </div>
+        <div class="project-card">
+          <img src="images/Logos/DC4.png" alt="Drip Customz Logo 4">
+          <h3>Drip Customz — Classic Vibes</h3>
+          <p>Classic and timeless design approach for Drip Customz merchandise.</p>
+        </div>
+      </div>
+      
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="social-links">
+        <a href="https://www.facebook.com/katlego.ncongwane" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://twitter.com/KatlegoNcongwane" target="_blank"><i class="fab fa-twitter"></i></a>
+        <a href="https://www.linkedin.com/in/katlego-ncongwane-4a4b8b1b3/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://www.upwork.com/freelancers/~0144b79ac471428957?viewMode=1" target="_blank"><i class="fab fa-codepen"></i></a>
+        <a href="https://www.instagram.com/katlego_ncongwane/" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/2777153989" target="_blank"><i class="fab fa-whatsapp"></i></a>
+      </div>
+
+      <div class="footer-logo">Katlego Ncongwane</div>
+      <p>Web Developer | Graphic Designer | Software Engineer</p>
+      <p>Contact: <a href="mailto:erencencongwane10@gmail.com" style="color: #fff;">erencencongwane10@gmail.com</a></p>
+      <p>Phone: <a href="tel:+27677153989" style="color: #fff;">067 715 3989</a></p>
+      <p>Address: Pretoria GP - South Africa</p>
+      <p>Follow me on social media for updates and projects!</p>
+      <p>&copy; 2025 Katlego Ncongwane. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    const mobileMenu = document.getElementById('mobile-menu');
+    const navLinks = document.getElementById('nav-links');
+
+    mobileMenu.addEventListener('click', () => {
+      navLinks.classList.toggle('show');
+    });
+  </script>
+
+</body>
+</html>
