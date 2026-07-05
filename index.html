@@ -3,7 +3,8 @@
 <head>
   <title>Katlego Ncongwane | Developer Portfolio</title>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, user-scalable=no, viewport-fit=cover, maximum-scale=1">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/js/all.min.js"></script>
@@ -26,6 +27,8 @@
 }
 
 body {
+  font-size: 16px;
+  font-weight: 400;
   font-family: 'Poppins', sans-serif;
   line-height: 1.6;
   color: var(--dark);
@@ -68,9 +71,14 @@ a:hover {
 
 .navbar {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
+  height: 80px;
   padding: 20px 0;
+  transition: all 0.3s ease;
+
+
 }
 
 .logo {
@@ -82,6 +90,7 @@ a:hover {
 .nav-links {
   display: flex;
   list-style: none;
+  flex-wrap: wrap;
 }
 
 .nav-links li {
@@ -103,6 +112,28 @@ a:hover {
   height: 2px;
   background-color: var(--primary);
   transition: width 0.3s ease;
+}
+@media screen and (max-width: 768px) {
+  .nav-links {
+    position: fixed;
+    top: 80px;
+    left: -100%;
+    width: 100%;
+    height: calc(100vh - 80px);
+    background-color: white;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.5s ease;
+  }
+  
+  .nav-links.active {
+    left: 0;
+  }
+  
+  .nav-links li {
+    margin: 15px 0;
+  }
 }
 
 .nav-links a:hover:after {
@@ -708,18 +739,19 @@ a:hover {
 }
 
   </style>
+
 </head>
 
 <body>
   <!-- Header -->
-  <header class="header">
+  <header class="header" id="header" >
     <div class="container">
       <nav class="navbar">
         <a href="#home" class="logo highlight">Katlego Ncongwane</a>
-        <div class="menu-toggle">
+        <div class="menu-toggle" id="mobile-menu">
           <i class="fas fa-bars"></i>
         </div>
-        <ul class="nav-links">
+        <ul class="nav-links" id="nav-links">
           <li><a href="#home">Home</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="#resume">Resume</a></li>
@@ -742,7 +774,7 @@ a:hover {
           <h1>Hi, I'm <span class="highlight">Katlego Ncongwane</span></h1>
           <h2>Web Developer based in South Africa</h2>
           <p>I design and develop services for customers of all sizes, specializing in creating stylish, modern websites, web services and online stores.</p>
-          <div class="cta-buttons">
+          <div class="cta-buttons" style="margin-top: 20px;">
             <a href="https://www.linkedin.com/in/katlego-ncongwane-937a78279/" class="btn btn-primary">Hire Me</a>
             <a href="https://github.com/KatlegoNco?tab=repositories" class="btn btn-outline">My Work</a>
           </div>
@@ -761,8 +793,8 @@ a:hover {
         <h2>About Me</h2>
       </div>
       <div class="about-content">
-        <div class="about-img">
-          <img src="images/MYself.jpg" alt="About me">
+        <div class="about-img" styles="hover: transform: scale(1.1);">
+          <img src="images/PROFF PIC.jpeg" alt="About me">
         </div>
         <div class="about-text">
           <h3>Web Designer & Developer</h3>
@@ -783,7 +815,7 @@ a:hover {
             </div>
             <div class="info-item">
               <span class="info-title">Email:</span>
-              <span>Erencencongwane@gmail.com</span>
+              <span>erencencongwane10@gmail.com</span>
             </div>
             <div class="info-item">
               <span class="info-title">Phone:</span>
@@ -791,7 +823,7 @@ a:hover {
             </div>
           </div>
           <div class="cta-buttons">
-            <a href="CTU-CV-Template(New).pdf" class="btn btn-primary">Download CV</a>
+            <a href="Katlego Ncongwane modern cv.pdf" class="btn btn-primary">Download CV</a>
           </div>
         </div>
       </div>
@@ -799,223 +831,324 @@ a:hover {
   </section>
 
   <!-- Resume Section -->
-  <section id="resume" class="section" style="background-color: #f8f9fa;">
+  <section id="resume" class="section" style="background-color:#f8f9fa;">
     <div class="container">
       <div class="section-title">
         <h2>Resume</h2>
       </div>
-      <div class="timeline">
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-content">
-            <span class="timeline-date">2023</span>
-            <h3 class="timeline-title">Programming Foundation</h3>
-            <h4 class="timeline-subtitle">CTU Training Solutions</h4>
-            <p>The Programming Foundation course equipped me with essential skills and knowledge in software development, covering fundamental programming concepts such as variables, data types, control structures, and functions.</p>
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-content">
-            <span class="timeline-date">2023</span>
-            <h3 class="timeline-title">Python Development</h3>
-            <h4 class="timeline-subtitle">CTU Training Solutions</h4>
-            <p>This comprehensive program introduced me to Python programming, covering core concepts including syntax, data structures, functions, and object-oriented programming, plus libraries and frameworks for data analysis and web development.</p>
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-content">
-            <span class="timeline-date">2023</span>
-            <h3 class="timeline-title">Computer Architecture</h3>
-            <h4 class="timeline-subtitle">CTU Training Solutions</h4>
-            <p>This course provided an in-depth understanding of the fundamental principles of modern computing systems, exploring topics such as processor design, memory hierarchy, input/output systems, and instruction sets.</p>
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-content">
-            <span class="timeline-date">2023-2024</span>
-            <h3 class="timeline-title">Database Design</h3>
-            <h4 class="timeline-subtitle">CTU Training Solutions</h4>
-            <p>I learned principles and practices of structuring and organizing data for efficient storage, retrieval, and management, covering key topics such as entity-relationship modeling, normalization, SQL query design, and database optimization.</p>
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-content">
-            <span class="timeline-date">2023-2024</span>
-            <h3 class="timeline-title">Web Design</h3>
-            <h4 class="timeline-subtitle">CTU Training Solutions</h4>
-            <p>This course equipped me with skills to create visually appealing and user-friendly websites, covering essential topics such as layout design, typography, color theory, and responsive design using HTML, CSS, and modern frameworks.</p>
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-content">
-            <span class="timeline-date">2024</span>
-            <h3 class="timeline-title">C# & Java Development</h3>
-            <h4 class="timeline-subtitle">CTU Training Solutions</h4>
-            <p>I gained extensive knowledge in both C# development using the .NET framework and Java programming, learning object-oriented programming, data structures, GUI development, and platform-independent application development.</p>
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-content">
-            <span class="timeline-date">2024</span>
-            <h3 class="timeline-title">Software Development</h3>
-            <h4 class="timeline-subtitle">CTU Training Solutions</h4>
-            <p>This course provided a comprehensive understanding of software development methodologies, including Agile and Waterfall, covering the entire software development lifecycle from requirements gathering to testing and deployment.</p>
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-content">
-            <span class="timeline-date">2024</span>
-            <h3 class="timeline-title">Graphic Design</h3>
-            <h4 class="timeline-subtitle">CTU Training Solutions</h4>
-            <p>This course provided a comprehensive understanding of graphic design principles, including typography, color theory, layout design, and branding, using industry-standard software to create visually compelling designs.</p>
-          </div>
-        </div>
+      <div class="resume-content">
+        <iframe src="Katlego Ncongwane modern cv.pdf" width="100%" height="600px"></iframe>
       </div>
     </div>
   </section>
 
   <!-- Services Section -->
-  <section id="services" class="section">
+<section id="resume" class="section" style="background-color:#f8f9fa;">
     <div class="container">
-      <div class="section-title">
-        <h2>Services</h2>
-      </div>
-      <div class="services-container">
-        <div class="service-card">
-          <div class="service-icon">
-            <i class="fas fa-desktop"></i>
-          </div>
-          <h3 class="service-title">Web Design</h3>
-          <p>Creating beautiful, responsive websites with modern UI/UX principles that deliver exceptional user experiences across all devices.</p>
+
+        <div class="section-title">
+            <h2>Education & Professional Development</h2>
+            <p>My journey in software engineering, cybersecurity, and digital innovation.</p>
         </div>
-        <div class="service-card">
-          <div class="service-icon">
-            <i class="fas fa-code"></i>
-          </div>
-          <h3 class="service-title">Software Development</h3>
-          <p>Building custom software solutions with clean, efficient code that solves complex business problems and enhances operations.</p>
+
+        <div class="timeline">
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <span class="timeline-date">2023</span>
+                    <h3 class="timeline-title">Programming Foundations</h3>
+                    <h4 class="timeline-subtitle">CTU Training Solutions</h4>
+                    <p>
+                        Developed strong programming fundamentals including algorithms,
+                        object-oriented programming, problem solving, debugging,
+                        and software development best practices.
+                    </p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <span class="timeline-date">2023</span>
+                    <h3 class="timeline-title">Python Software Development</h3>
+                    <h4 class="timeline-subtitle">CTU Training Solutions</h4>
+                    <p>
+                        Built desktop applications and automation tools using Python,
+                        focusing on OOP, data structures, scripting,
+                        and software design principles.
+                    </p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <span class="timeline-date">2023</span>
+                    <h3 class="timeline-title">Computer Architecture</h3>
+                    <h4 class="timeline-subtitle">CTU Training Solutions</h4>
+                    <p>
+                        Studied computer hardware, operating systems,
+                        memory management, processors,
+                        networking fundamentals, and system performance.
+                    </p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <span class="timeline-date">2023 – 2024</span>
+                    <h3 class="timeline-title">Database Design & SQL</h3>
+                    <h4 class="timeline-subtitle">CTU Training Solutions</h4>
+                    <p>
+                        Designed relational databases, optimized SQL queries,
+                        implemented normalization,
+                        and developed enterprise database solutions.
+                    </p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <span class="timeline-date">2023 – 2024</span>
+                    <h3 class="timeline-title">Web Development</h3>
+                    <h4 class="timeline-subtitle">CTU Training Solutions</h4>
+                    <p>
+                        Built responsive websites using HTML5, CSS3,
+                        JavaScript, Bootstrap, PHP,
+                        and modern UI/UX design principles.
+                    </p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <span class="timeline-date">2024</span>
+                    <h3 class="timeline-title">C# & Java Software Development</h3>
+                    <h4 class="timeline-subtitle">CTU Training Solutions</h4>
+                    <p>
+                        Developed desktop and enterprise applications
+                        using C#, .NET, Java,
+                        object-oriented programming,
+                        and software engineering principles.
+                    </p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <span class="timeline-date">2024</span>
+                    <h3 class="timeline-title">Software Engineering</h3>
+                    <h4 class="timeline-subtitle">CTU Training Solutions</h4>
+                    <p>
+                        Gained practical experience in Agile development,
+                        software architecture,
+                        requirements analysis,
+                        testing,
+                        deployment,
+                        and version control.
+                    </p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <span class="timeline-date">2024</span>
+                    <h3 class="timeline-title">Graphic & UI Design</h3>
+                    <h4 class="timeline-subtitle">CTU Training Solutions</h4>
+                    <p>
+                        Designed professional user interfaces,
+                        branding,
+                        marketing materials,
+                        and modern digital experiences.
+                    </p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <span class="timeline-date">2025</span>
+                    <h3 class="timeline-title">Cybersecurity & Ethical Hacking</h3>
+                    <h4 class="timeline-subtitle">Professional Development</h4>
+                    <p>
+                        Expanding expertise in cybersecurity,
+                        ethical hacking,
+                        penetration testing,
+                        vulnerability assessment,
+                        secure software development,
+                        OWASP Top 10,
+                        network security,
+                        and cyber defense strategies.
+                    </p>
+                </div>
+            </div>
         </div>
-        <div class="service-card">
-          <div class="service-icon">
-            <i class="fas fa-database"></i>
-          </div>
-          <h3 class="service-title">Database Management</h3>
-          <p>Designing and optimizing database systems for efficient data storage, retrieval, and management to support your applications.</p>
-        </div>
-        <div class="service-card">
-          <div class="service-icon">
-            <i class="fas fa-mobile-alt"></i>
-          </div>
-          <h3 class="service-title">Graphic Design</h3>
-          <p>Creating visually stunning graphics and branding materials that effectively communicate your message and enhance your brand identity.</p>
-        </div>
-        <div class="service-card">
-          <div class="service-icon">
-            <i class="fas fa-paint-brush"></i>
-          </div>
-          <h3 class="service-title">UI/UX Design</h3>
-          <p>Designing intuitive and engaging user interfaces that provide a seamless user experience across all platforms.</p>
-        </div>
-        <div class="service-card">
-          <div class="service-icon">
-            <i class="fas fa-bullhorn"></i>
-          </div>
-          <h3 class="service-title">SEO Optimization</h3>
-          <p>Implementing effective SEO strategies to improve your website's visibility and ranking on search engines, driving organic traffic.</p>
-      </div>
     </div>
-  </section>
+</section>
 
   <!-- Skills Section -->
-  <section id="skills" class="section" style="background-color: #ffffff;">
+  <section id="skills" class="section" style="background-color:#ffffff;">
     <div class="container">
-      <div class="section-title">
-        <h2>My Skills</h2>
-      </div>
-      <div class="skills-container">
-        <div class="skill-column">
-          <div class="skill-item">
-            <div class="skill-info">
-              <span class="skill-name">C# Development</span>
-              <span class="skill-percent">90%</span>
-            </div>
-            <div class="skill-progress">
-              <div class="skill-progress-bar" style="width: 90%;"></div>
-            </div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-info">
-              <span class="skill-name">Java Programming</span>
-              <span class="skill-percent">85%</span>   
-            </div>
-            <div class="skill-progress">
-              <div class="skill-progress-bar" style="inline-size: 85%;"></div>
-            </div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-info">
-              <span class="skill-name">Python Development</span>
-              <span class="skill-percent">80%</span>
-            </div>
-            <div class="skill-progress">
-              <div class="skill-progress-bar" style="width: 80%;"></div>
-            </div>
-          </div>          
+        <div class="section-title">
+            <h2>Technical Skills</h2>
+            <p>Professional expertise across Software Development, Cybersecurity, Cloud Technologies, and IT Solutions.</p>
         </div>
-        <div class="skill-column">
-          <div class="skill-item">
-            <div class="skill-info">
-              <span class="skill-name">Web Design</span>
-              <span class="skill-percent">95%</span>
+
+        <div class="skills-container">
+
+            <!-- Software Development -->
+            <div class="skill-column">
+
+                <h3 style="margin-bottom:20px;color:var(--primary);">
+                    <i class="fas fa-code"></i> Software Development
+                </h3>
+
+                <div class="skill-item">
+                    <div class="skill-info">
+                        <span class="skill-name">C# / .NET Development/ ASP.NET Core</span>
+                        <span class="skill-percent">76%</span>
+                    </div>
+                    <div class="skill-progress">
+                        <div class="skill-progress-bar" style="width:76%"></div>
+                    </div>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-info">
+                        <span class="skill-name">HTML, CSS & JavaScript</span>
+                        <span class="skill-percent">95%</span>
+                    </div>
+                    <div class="skill-progress">
+                        <div class="skill-progress-bar" style="width:95%"></div>
+                    </div>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-info">
+                        <span class="skill-name">Java</span>
+                        <span class="skill-percent">82%</span>
+                    </div>
+                    <div class="skill-progress">
+                        <div class="skill-progress-bar" style="width:82%"></div>
+                    </div>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-info">
+                        <span class="skill-name">Python Development</span>
+                        <span class="skill-percent">88%</span>
+                    </div>
+                    <div class="skill-progress">
+                        <div class="skill-progress-bar" style="width:88%"></div>
+                    </div>
+                </div>
+
             </div>
-            <div class="skill-progress">
-              <div class="skill-progress-bar" style="width: 95%;"></div>
+
+            <!-- Cybersecurity -->
+            <div class="skill-column">
+
+                <h3 style="margin-bottom:20px;color:var(--primary);">
+                    <i class="fas fa-shield-alt"></i> Cybersecurity
+                </h3>
+
+                <div class="skill-item">
+                    <div class="skill-info">
+                        <span class="skill-name">Network Security</span>
+                        <span class="skill-percent">85%</span>
+                    </div>
+                    <div class="skill-progress">
+                        <div class="skill-progress-bar" style="width:85%"></div>
+                    </div>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-info">
+                        <span class="skill-name">Vulnerability Assessment</span>
+                        <span class="skill-percent">84%</span>
+                    </div>
+                    <div class="skill-progress">
+                        <div class="skill-progress-bar" style="width:84%"></div>
+                    </div>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-info">
+                        <span class="skill-name">Penetration Testing</span>
+                        <span class="skill-percent">80%</span>
+                    </div>
+                    <div class="skill-progress">
+                        <div class="skill-progress-bar" style="width:80%"></div>
+                    </div>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-info">
+                        <span class="skill-name">Ethics and Network Architecture</span>
+                        <span class="skill-percent">91%</span>
+                    </div>
+                    <div class="skill-progress">
+                        <div class="skill-progress-bar" style="width:91%"></div>
+                    </div>
+                </div>
+
             </div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-info">
-              <span class="skill-name">HTML & CSS</span>
-              <span class="skill-percent">90%</span>
+
+            <!-- Cloud & Database -->
+            <div class="skill-column">
+
+                <h3 style="margin-bottom:20px;color:var(--primary);">
+                    <i class="fas fa-server"></i> Infrastructure & Database
+                </h3>
+
+                <div class="skill-item">
+                    <div class="skill-info">
+                        <span class="skill-name">SQL Server</span>
+                        <span class="skill-percent">90%</span>
+                    </div>
+                    <div class="skill-progress">
+                        <div class="skill-progress-bar" style="width:90%"></div>
+                    </div>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-info">
+                        <span class="skill-name">Database Design</span>
+                        <span class="skill-percent">87%</span>
+                    </div>
+                    <div class="skill-progress">
+                        <div class="skill-progress-bar" style="width:87%"></div>
+                    </div>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-info">
+                        <span class="skill-name">Linux Administration</span>
+                        <span class="skill-percent">80%</span>
+                    </div>
+                    <div class="skill-progress">
+                        <div class="skill-progress-bar" style="width:80%"></div>
+                    </div>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-info">
+                        <span class="skill-name">Cloud Computing</span>
+                        <span class="skill-percent">73%</span>
+                    </div>
+                    <div class="skill-progress">
+                        <div class="skill-progress-bar" style="width:73%"></div>
+                    </div>
+                </div>
+
             </div>
-            <div class="skill-progress">
-              <div class="skill-progress-bar" style="width: 90%;"></div>
-            </div>
-          </div>
-            <div class="skill-item">
-                <div class="skill-info">
-                <span class="skill-name">JavaScript</span>
-                <span class="skill-percent">85%</span>
-            </div>
-                <div class="skill-progress">
-                <div class="skill-progress-bar" style="width: 85%;"></div>
-            </div>
-          </div>
-        </div>
-        <div class="skill-column">
-          <div class="skill-item">
-            <div class="skill-info">
-              <span class="skill-name">Database Management</span>
-              <span class="skill-percent">80%</span>
-            </div>
-            <div class="skill-progress">
-              <div class="skill-progress-bar" style="width: 80%;"></div>
-            </div>
-          </div>
-            <div class="skill-item">
-                <div class="skill-info">
-                <span class="skill-name ">PHP Development</span>
-                <span class="skill-percent">75%</span>
-            </div>
-                <div class="skill-progress">
-                <div class="skill-progress-bar" style="width: 75%;"></div>
-            </div>
+
         </div>
     </div>
 </section>
@@ -1042,9 +1175,33 @@ a:hover {
           </div>
         </div>
         <div class="project-card">
-          <img src="images/shoeshop.png" alt="Project 3" class="project-img">
+          <img src="images/shoeshop.png" alt="Sneaker Shop" class="project-img">
           <div class="project-overlay">
-            <h3 class="project-title">Project Title 3</h3>
+            <h3 class="project-title">Sneaker Shop</h3>
+            <p class="project-category">E-commerce</p>
+          </div>
+        </div>
+      </div>
+      <br>
+      <div class="projects-container">
+        <div class="project-card">
+          <img src="images/d&n.png" alt="Blog" class="project-img">
+          <div class="project-overlay">
+            <h3 class="project-title">Blog</h3>
+            <p class="project-category">Web Development</p>
+          </div>
+        </div>
+        <div class="project-card">
+          <img src="images/food.png" alt="food" class="project-img">
+          <div class="project-overlay">
+            <h3 class="project-title">Food</h3>
+            <p class="project-category">Mobile App</p>
+          </div>
+        </div>
+        <div class="project-card">
+          <img src="images/shoeshop.png" alt="Sneaker Shop" class="project-img">
+          <div class="project-overlay">
+            <h3 class="project-title">Sneaker Shop</h3>
             <p class="project-category">E-commerce</p>
           </div>
         </div>
@@ -1072,8 +1229,7 @@ a:hover {
         <div class="contact-item  d-flex flex-column align-items-center ys-center">
           <i class="fas fa-envelope contact-icon"></i>
           <h3 class="contact-title">Email</h3>
-          <p>erencencongwane10
-            @gmail.com</p>
+          <p>erencencongwane10@gmail.com</p>
         </div>
         </div>
         <div class="contact-form">
@@ -1171,7 +1327,8 @@ a:hover {
 
         //instagram
         const instagramURL = "https://www.instagram.com/katlego_ncongwane/"; // Replace with your Instagram URL
-
+        // JavaScript
+        
       });
     });
     </script>
@@ -1179,5 +1336,21 @@ a:hover {
   <script src="script.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/js/all.min.js"></script>
   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script>
+    const mobileMenu=document.getElementById("mobile-menu");
+    const navLinks=document.getElementById("nav-links");
+    if(mobileMenu&&navLinks){mobileMenu.addEventListener("click",()=>{navLinks.classList.toggle("active");
+      const i=mobileMenu.querySelector("i");
+        i.classList.toggle("fa-bars");
+        i.classList.toggle("fa-times");   
+    });
+      document.querySelectorAll(".nav-links a").forEach(a=>a.addEventListener("click",()=>{
+      navLinks.classList.remove("active");
+      const i=mobileMenu.querySelector("i");
+      i.classList.add("fa-bars");
+      i.classList.remove("fa-times");
+    }));
+    }
+</script>
 </body>
 </html>
